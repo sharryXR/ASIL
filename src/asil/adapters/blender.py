@@ -612,7 +612,7 @@ class BlenderAdapter(ASILAdapter):
             cmd.append("--factory-startup")
         elif self.blend_path and self.blend_path.exists():
             cmd.append(str(self.blend_path))
-        cmd.extend(["--python", script_path])
+        cmd.extend(["--python-exit-code", "1", "--python", script_path])
         return cmd
 
     def _initialize_workfile(self, initial_state: str = "default") -> None:

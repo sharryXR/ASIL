@@ -83,8 +83,7 @@ def test_adapter_build_blender_command():
     cmd = adapter._build_command("/tmp/script.py")
     assert cmd[0] == "blender"
     assert "--background" in cmd
-    assert "--python" in cmd
-    assert "/tmp/script.py" in cmd
+    assert cmd[-4:] == ["--python-exit-code", "1", "--python", "/tmp/script.py"]
 
 
 def test_execute_saves_mainfile():
